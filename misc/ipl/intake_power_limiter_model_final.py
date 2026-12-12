@@ -132,6 +132,7 @@ def Gpd(Rpd=1.0*k, Csw=100.0*n, Isfst=20.0*u, Lm=35.0*u, Rsns=6.0*m, Vin=8.0, Vo
     print(f"tau = {tau*M:.1f} μs")
     print(f"Vsfst = {Vsfst:.4f} V")
     print(f"D, tPulse = {D*100.0:.1f} %, {dT/n:.1f} ns")
+    print(f"dI = {dI*1000.0:.2f} mA")
 
     print("Small signal gain, Gpd = Vsfst/Ipk")
     print(f"Gpd = {Gpd:.1f} V/A ({20.0*np.log10(np.abs(Gpd)):.2f} dB)")
@@ -230,3 +231,4 @@ f,Hz, Hs = iv(Lm=35.0*u, Vin=8.0, Vout=8.0, Nps=2.0, Pload=47.0, Eff=0.95, Fsw=6
 
 
 plot_response(f, gpd*Hgic*Hz, gpd*Hgic)
+
