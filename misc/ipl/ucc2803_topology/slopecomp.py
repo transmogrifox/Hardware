@@ -97,11 +97,11 @@ VcsPinCheck = Ipeak*Rsns*Rb/(Ra + Rb) + VcsPinRamp
 
 Pintake = vinmin*D*(Ipeak - di/2.0)
 
-
-print(f"Rramp = {Rramp/1000.0:.2f} kOhm\nRsum = {Rsum/1000.0:.2f} kOhm")
-print(f"Cap Slope, mRAMP = {mVRamp/k:.2f} kV/s @ Duty = {100.0*D:.2f} %")
-print(f"Ra = {Ra/k:.2f} kOhm")
+print(f"\nRa = {Ra/k:.2f} kOhm")
 print(f"Rb = {Rb/k:.2f} kOhm")
+print(f"Rramp = {Rramp/1000.0:.2f} kOhm\nRsum = {Rsum/1000.0:.2f} kOhm")
+
+print(f"\nCap Slope, mRAMP = {mVRamp/k:.2f} kV/s @ Duty = {100.0*D:.2f} %")
 print(f"Vpeak = {Vpeak:.2f} V, dV = {dVramp:.2f}")
 print(f"mcmp = {mcmp/k:.2f} kA/s (target mcmp = {kCOMP*md/k:.2f} kA/s; md = {md/k:.2f} kA/s; Effective kCOMP = {(mcmp/md):.2f})")
 
@@ -110,10 +110,11 @@ print(f"Check = {VcsPinCheck:.2f} V")
 print(f"Pintake = {Pintake:.2f} W\n\n")
 
 plimIPL = 6.5
+plimIPLhl = 6.5
 iLL = plimIPL/vinmin
-iHL = plimIPL/vinmax
+iHL = plimIPLhl/vinmax
 ipkLL = iLL/D + di/2.0
-ipkHL = np.sqrt(2.0*plimIPL*Tsw/Lm)
+ipkHL = np.sqrt(2.0*plimIPLhl*Tsw/Lm)
 
 print(f"Ipk(LL) = {ipkLL:.2f}\nIpk(HL) = {ipkHL:.2f}\nPcheck: {(ipkLL**2 - (ipkLL-di)**2)*Lm*Fsw/2.0:.2f} W, LL; {0.5*Lm*Fsw*ipkHL**2:.2f} W, HL")
 
@@ -132,11 +133,12 @@ VcsHL = ipkHL*Rsns*Rb/(Ra+Rb) + VrampHL*Ra/(Rb+Ra)
 print(f"\nVcsLL = {VcsLL:.2f} V")
 print(f"VcsHL = {VcsHL:.2f} V")
 
+VoffsetCS = 0.45
 gcs = 1.65
 Vdcs = 0.7
 Vbecs = 0.6
 VssLL = VcsLL*gcs + Vdcs - Vbecs
-VssHL = VcsHL*gcs + Vdcs - Vbecs
+VssHL = (VcsHL+VoffsetCS)*gcs + Vdcs - Vbecs
 
 print(f"\nVssLL = {VssLL:.2f} V")
 print(f"VssHL = {VssHL:.2f} V")
@@ -146,8 +148,8 @@ VrefHL = 4.0
 Icomp = 500.0*uA
 beta = 250.0
 Ipu0 = Icomp/beta
-Rpu = 100*k
-Rpd = 0.243*k
+Rpu = 250*k
+Rpd = 1*k
 
 ipuLL = Ipu0 + (VrefLL - VssLL)/Rpu
 ipdLL = VssLL/Rpd
